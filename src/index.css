@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background-color: #5b5fef;
+  color: #ffffff;
+}
+
+/* visible, deliberate focus ring — never suppressed */
+:focus-visible {
+  outline: 2px solid #5b5fef;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+body {
+  font-feature-settings: 'ss01' on, 'cv01' on;
+  overflow-x: hidden;
+}
+
+.bg-grid {
+  background-image: linear-gradient(to right, #e2e4ea 1px, transparent 1px),
+    linear-gradient(to bottom, #e2e4ea 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.dark .bg-grid {
+  background-image: linear-gradient(to right, #1b1e28 1px, transparent 1px),
+    linear-gradient(to bottom, #1b1e28 1px, transparent 1px);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #5b5fef 0%, #7b7ffa 45%, #ff8a4c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* custom slim scrollbar so the deep-work mock dashboard feels considered */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #a6a9b6;
+  border-radius: 999px;
+}
+.dark .thin-scroll::-webkit-scrollbar-thumb {
+  background: #34378f;
+}
